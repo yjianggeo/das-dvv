@@ -1,0 +1,26 @@
+sac_glob: "data/*.sac"
+output_dir: "out"
+preprocess:
+  freqmin: 0.5
+  freqmax: 5.0
+  target_fs: 50.0
+  normalize: onebit      # onebit | ram | none
+  whiten: true
+correlate:
+  ref_channels: [10]     # virtual-source channel(s)
+  targets: [11, 12, 13]  # target channels
+  maxlag: 10.0           # seconds
+  window_len: 60.0       # sub-window length (s) for noise CCF
+  overlap: 0.5
+stack:
+  method: linear         # linear | pws
+dvv:
+  methods: [stretching, mwcs, wcs]
+  tmin: 2.0              # coda window start (s, on |lag|)
+  tmax: 8.0              # coda window end (s)
+  freqmin: 0.5
+  freqmax: 5.0
+  dvmax: 0.02            # stretching search half-range
+  nstep: 201             # stretching grid points
+  window_len: 4.0        # MWCS window (s)
+  step: 1.0              # MWCS hop (s)
