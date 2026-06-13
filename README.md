@@ -21,6 +21,31 @@ das-dvv run --config examples/config.example.yaml
 Outputs `dvv_<method>.csv` (columns: `time, ref_channel, target_channel, dvv, quality`)
 in the configured `output_dir`.
 
+## Multi-epoch monitoring (dv/v time series)
+
+Organize data as one subdirectory per epoch:
+
+```
+data/epochs/
+├── 20200101/  *.sac
+├── 20200102/  *.sac
+└── ...
+```
+
+Then run with an epoch config:
+
+```bash
+python examples/make_synthetic_epochs.py data/epochs   # demo data (optional)
+das-dvv run --config examples/config.multiepoch.yaml
+```
+
+Outputs in `output_dir`:
+- `dvv_<method>.csv` — one row per (epoch, channel pair): the dv/v time series.
+- `reference_ccf.npz` / `current_ccf.npz` — stacked reference and per-epoch CCFs.
+- `plots/dvv_<method>.png` — dv/v vs epoch, one line per channel pair.
+
+The reference is the stack of all epochs; each epoch's dv/v is measured against it.
+
 ## Library API
 
 ```python

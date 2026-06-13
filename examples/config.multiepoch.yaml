@@ -1,0 +1,29 @@
+epochs_dir: "data/epochs"   # one subdirectory per epoch, each with *.sac
+file_glob: "*.sac"
+output_dir: "out"
+preprocess:
+  freqmin: 0.5
+  freqmax: 5.0
+  normalize: onebit      # onebit | ram | none
+  whiten: false
+correlate:
+  ref_channels: [10]
+  targets: [11]
+  maxlag: 5.0
+  window_len: 20.0
+  overlap: 0.5
+stack:
+  method: linear         # linear | pws
+dvv:
+  methods: [stretching, mwcs, wcs]
+  tmin: 0.5
+  tmax: 4.0
+  freqmin: 0.5
+  freqmax: 5.0
+  dvmax: 0.02
+  nstep: 201
+  window_len: 2.0
+  step: 0.5
+output:
+  save_npz: true
+  plot: true
